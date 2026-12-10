@@ -1,0 +1,3 @@
+# Test-only dependencies; versions match the Home Assistant release used by
+# pytest-homeassistant-custom-component.
+pytest-homeassistant-custom-component==0.13.316

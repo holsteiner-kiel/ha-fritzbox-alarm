@@ -1,0 +1,60 @@
+{
+  "title": "FRITZ!Box Alarm",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect FRITZ!Box",
+        "description": "Reads the alarm clocks of the FRITZ!Box via TR-064 (HTTPS, port 49443 by default). The FRITZ!Box user needs the telephony permission.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the FRITZ!Box, e.g. 192.168.178.1",
+          "port": "TR-064 HTTPS port, usually 49443"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate FRITZ!Box",
+        "description": "The FRITZ!Box at {host} rejected the credentials. Enter them again.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Check username, password and the telephony permission of the FRITZ!Box user.",
+      "cannot_connect": "Could not read the alarm clocks. Check host, port and that TR-064 access is enabled.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This FRITZ!Box is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "alarm_enabled": {
+        "name": "Alarm {number} enabled",
+        "state_attributes": {
+          "alarm_name": { "name": "Alarm name" },
+          "weekdays": { "name": "Weekdays" },
+          "phone": { "name": "Phone" }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_time": {
+        "name": "Alarm {number} time",
+        "state_attributes": {
+          "alarm_name": { "name": "Alarm name" },
+          "weekdays": { "name": "Weekdays" },
+          "phone": { "name": "Phone" }
+        }
+      }
+    }
+  }
+}

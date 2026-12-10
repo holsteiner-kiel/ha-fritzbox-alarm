@@ -1,0 +1,72 @@
+{
+  "title": "FRITZ!Box Wecker",
+  "config": {
+    "step": {
+      "user": {
+        "title": "FRITZ!Box verbinden",
+        "description": "Liest die Wecker der FRITZ!Box über TR-064 aus (HTTPS, standardmäßig Port 49443). Der FRITZ!Box-Benutzer braucht die Berechtigung für Telefonie.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname der FRITZ!Box, z. B. 192.168.178.1",
+          "port": "TR-064-HTTPS-Port, meist 49443"
+        }
+      },
+      "reauth_confirm": {
+        "title": "FRITZ!Box neu anmelden",
+        "description": "Die FRITZ!Box unter {host} hat die Zugangsdaten abgelehnt. Bitte erneut eingeben.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Benutzername, Passwort und Telefonie-Berechtigung des FRITZ!Box-Benutzers prüfen.",
+      "cannot_connect": "Die Wecker konnten nicht gelesen werden. Host, Port und TR-064-Zugriff prüfen.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Diese FRITZ!Box ist bereits eingerichtet.",
+      "reauth_successful": "Die erneute Anmeldung war erfolgreich."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "alarm_enabled": {
+        "name": "Wecker {number} aktiv",
+        "state_attributes": {
+          "alarm_name": {
+            "name": "Weckername"
+          },
+          "weekdays": {
+            "name": "Wochentage"
+          },
+          "phone": {
+            "name": "Telefon"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_time": {
+        "name": "Wecker {number} Uhrzeit",
+        "state_attributes": {
+          "alarm_name": {
+            "name": "Weckername"
+          },
+          "weekdays": {
+            "name": "Wochentage"
+          },
+          "phone": {
+            "name": "Telefon"
+          }
+        }
+      }
+    }
+  }
+}
