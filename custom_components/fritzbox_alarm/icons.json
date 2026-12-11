@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "alarm_enabled": {
+        "default": "mdi:alarm-off",
+        "state": {
+          "on": "mdi:alarm-check"
+        }
+      }
+    },
+    "sensor": {
+      "alarm_time": {
+        "default": "mdi:alarm"
+      }
+    }
+  }
+}

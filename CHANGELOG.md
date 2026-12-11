@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+### Added
+- Alarm icons: `mdi:alarm` for the alarm time, `mdi:alarm-check` / `mdi:alarm-off` for the enabled sensor depending on its state.
+
 ## 0.1.0
 
 First public release, renamed from the private `fritzbox_wecker` integration.

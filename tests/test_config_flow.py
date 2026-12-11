@@ -89,3 +89,10 @@ def test_every_flow_step_and_entity_has_translations():
         for platform in data["entity"].values():
             for entity in platform.values():
                 assert "{number}" in entity["name"], path.name
+
+
+def test_every_entity_has_an_icon():
+    icons = json.loads((COMPONENT / "icons.json").read_text())["entity"]
+    strings = json.loads((COMPONENT / "strings.json").read_text())["entity"]
+    for platform, entities in strings.items():
+        assert set(entities) <= set(icons[platform]), platform
